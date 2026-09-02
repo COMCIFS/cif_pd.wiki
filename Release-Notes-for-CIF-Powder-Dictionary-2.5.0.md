@@ -2,9 +2,16 @@
 
 This release of the CIF powder dictionary fully utilises new CIF standards in order to spread data over multiple data blocks. New
 categories and data names allow much more detail to be provided about calibration of intensity, wavelength, and position, as well
-as describing Quantitative Phase Analysis (QPA) and experimental geometry specifications.
+as describing Quantitative Phase Analysis (QPA), experimental geometry, and preferred orientation.
 
-## QPA
+## Quantitative Phase Analysis (QPA)
+
+Accurate QPA relies on precise calibration. New category `PD_QPA_CALIB_FACTOR` records the calibration factor for a particular
+phase used in calibration, and `PD_QPA_INTENSITY_FACTOR` records the (often software-dependent) calibration factor for each
+particular combination of phase and histogram.
+`PD_QPA_EXTERNAL_STD` holds information about the external standard used for determining the diffractometer `K` constant, and
+`PD_QPA_INTERNAL_STD` covers details about any internal standard used in QPA, including information like crystallinity and
+additional mass. `PD_QPA_OVERALL` is provided in order to identify which QPA approach was adopted, and any further details.
 
 ## Calibration
 
@@ -13,11 +20,29 @@ As a result of the more fine-grained approach to calibrations described below, t
 
 ### Intensity
 
+Category `PD_CALIB_DETECTED_INTENSITY` covers calibration of detector response when there are multiple detectors.
+In contrast, `PD_CALIB_INCIDENT_INTENSITY` records the incident beam intensity for the instrument as a whole, suitable for
+normalisation of diffractograms to one another. This should not be confused with the values recorded during step scanning in `_pd_meas.counts_monitor`, which is used to normalise individual points in a diffractogram to one another.
+
 ### Wavelength
+
+Wavelength calibration can now be described by specifying the the diffractogram (`_diffrn_radiation_wavelength.diffractogram.id`)
+and phase (`_diffrn_radiation_wavelength.phase_id`) used for wavelength calibration.
 
 ### Position
 
+Rather than create a category for every possible independent measurement coordinate, category `PD_CALIB_XCOORD` contains data names
+for both nominal and actual values of 2θ, d-spacing, Q, time of flight, incident energy, and detected energy. Corrections to
+the relevant coordinate are specified by tabulating the relevant actual and nominal values. Where measurements are denominated as
+channels, the nominal channel can be linked to the relevant actual coordinate (typically time of flight).
+
+A particular calibration can be assigned an identifier, allowing multiple calibrations to be specified (e.g. if there are multiple
+detectors).
+
 ## Preferred Orientation
+
+Two approaches to describing preferred orientation may now be captured with CIF data names using data names from the self-explanatory categories `PD_PREF_ORIENT_MARCH_DOLLASE` and `PD_PREF_ORIENT_SPHERICAL_HARMONICS`. Category `PD_PREF_ORIENT` is available for
+describing anything not covered by the more specific categories.
 
 ## Integration with imgCIF for 2D raw data
 
@@ -72,8 +97,10 @@ where more than one of the item identified is present in the dataset.
 
 In keeping with the move to the new multi-block approach, `PD_BLOCK` and `PD_BLOCK_DIFFRACTOGRAM` have been deprecated. `_audit_dataset.id`, `_audit.block_id` from the core dictionary and the new `_pd_diffractogram.id` from the powder dictionary may be used instead to achieve the same goals.
 
-The `PD_MEAS_INFO_AUTHOR` and `PD_PROC_INFO_AUTHOR` categories have been deprecated, as the core dictionary now offers the same functionality via `AUDIT_AUTHOR` and `AUDIT_AUTHOR_ROLE`.
+The `PD_MEAS_INFO_AUTHOR` and `PD_PROC_INFO_AUTHOR` categories have been deprecated, as the core dictionary now offers the same functionality via `AUDIT_AUTHOR` and `AUDIT_AUTHOR_ROLE`. As noted above, `PD_CALIB`, `PD_CALIB_OFFSET`, and `PD_CALIB_STD` categories have also been deprecated as more fine-grained calibration specifications are now available.
+ 
 
 ## Other
 
-Clarifications; geometry; 
+`_pd_instr_detector.circle_radius` has been added to specify the detector circle (also known as the "goniometer circle") for instruments
+where this is well-defined.
