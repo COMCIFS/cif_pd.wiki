@@ -46,7 +46,7 @@ describing anything not covered by the more specific categories.
 
 ## Integration with imgCIF for 2D raw data
 
-The (imgCIF dictionary)[link TK] describes how blobs of binary data are interpreted as data from 2D (or more) detectors
+The [imgCIF dictionary](https://github.com/COMCIFS/imgCIF/blob/master/cif_img.dic) describes how blobs of binary data are interpreted as data from 2D (or more) detectors
 oriented in a specified experimental geometry. Data names have been added to the powder dictionary linking to
 imgCIF scans (`_diffrn_scan.id`) and detector specifications (`_diffrn_detector.id`), allowing raw 2D powder
 diffraction data to be explicitly referenced in experimental data sets reporting powder diffraction results.
@@ -63,10 +63,10 @@ In the new multi-block paradigm, data blocks belonging together are given identi
 items in those blocks are described by assigning identifiers for each instance of an item, and then using those identifiers where
 necessary to create the relationship.
 
-As an example, the following fragment states that diffractogram `PEAKYPLOT` was collected on instrument
-`Cu_workhorse`, which used a radiation source
-labelled `Cu_tube`. The list of wavelengths from `Cu_tube` is given in the `diffrn_radiation_wavelength` loop. The `_diffrn_radiation_wavelength.radiation_id` key data name, defined in the dictionary but not usually required to be
-explicitly stated as it can be deduced, ensures that the list of wavelengths is associated with `Cu_tube` in a machine-readable
+In the following example description, identifiers are **bolded**. The fragment below states that diffractogram **PEAKYPLOT** was collected on instrument
+**Cu_workhorse**, which used a radiation source
+labelled **Cu_tube**. The list of wavelengths from **Cu_tube** is given in the `diffrn_radiation_wavelength` loop. The `_diffrn_radiation_wavelength.radiation_id` key data name, defined in the dictionary but not usually required to be
+explicitly stated as it can be deduced, ensures that the list of wavelengths is associated with **Cu_tube** in a machine-readable
 manner.
 
 ```
