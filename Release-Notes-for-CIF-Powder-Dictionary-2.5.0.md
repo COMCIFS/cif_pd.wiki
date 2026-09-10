@@ -1,4 +1,4 @@
-# What's New: CIF powder dictionary version 2.5.0 (Draft, Work in Progress)
+# What's New: CIF powder dictionary version 2.5.0
 
 This release of the CIF powder dictionary fully utilises new CIF standards in order to spread data over multiple data blocks. New
 categories and data names allow much more detail to be provided about calibration of intensity, wavelength, and position, as well
@@ -6,12 +6,12 @@ as describing Quantitative Phase Analysis (QPA), experimental geometry, and pref
 
 ## Quantitative Phase Analysis (QPA)
 
-Accurate QPA relies on precise calibration. New category `PD_QPA_CALIB_FACTOR` records the calibration factor for a particular
-phase used in calibration, and `PD_QPA_INTENSITY_FACTOR` records the (often software-dependent) calibration factor for each
+Accurate QPA relies on precise calibration. New category [`PD_QPA_CALIB_FACTOR`](https://github.com/COMCIFS/cif_pd/blob/rc-2.5.0/cif_pd.dic#L12826) records the calibration factor for a particular
+phase used in calibration, and [`PD_QPA_INTENSITY_FACTOR`](https://github.com/COMCIFS/cif_pd/blob/rc-2.5.0/cif_pd.dic#L13502) records the (often software-dependent) calibration factor for each
 particular combination of phase and histogram.
-`PD_QPA_EXTERNAL_STD` holds information about the external standard used for determining the diffractometer `K` constant, and
-`PD_QPA_INTERNAL_STD` covers details about any internal standard used in QPA, including information like crystallinity and
-additional mass. `PD_QPA_OVERALL` is provided in order to identify which QPA approach was adopted, and any further details.
+[`PD_QPA_EXTERNAL_STD`](https://github.com/COMCIFS/cif_pd/blob/rc-2.5.0/cif_pd.dic#L13281) holds information about the external standard used for determining the diffractometer `K` constant, and
+[`PD_QPA_INTERNAL_STD`](https://github.com/COMCIFS/cif_pd/blob/rc-2.5.0/cif_pd.dic#L13668) covers details about any internal standard used in QPA, including information like crystallinity and
+additional mass. [`PD_QPA_OVERALL`](https://github.com/COMCIFS/cif_pd/blob/rc-2.5.0/cif_pd.dic#L13917) is provided in order to identify which QPA approach was adopted, and any further details.
 
 ## Calibration
 
@@ -20,18 +20,20 @@ As a result of the more fine-grained approach to calibrations described below, t
 
 ### Intensity
 
-Category `PD_CALIB_DETECTED_INTENSITY` covers calibration of detector response when there are multiple detectors.
-In contrast, `PD_CALIB_INCIDENT_INTENSITY` records the incident beam intensity for the instrument as a whole, suitable for
-normalisation of diffractograms to one another. This should not be confused with the values recorded during step scanning in `_pd_meas.counts_monitor`, which is used to normalise individual points in a diffractogram to one another.
+Category [`PD_CALIB_DETECTED_INTENSITY`](https://github.com/COMCIFS/cif_pd/blob/rc-2.5.0/cif_pd.dic#L2666) covers calibration of detector response when there are multiple detectors.
+In contrast, [`PD_CALIB_INCIDENT_INTENSITY`](https://github.com/COMCIFS/cif_pd/blob/rc-2.5.0/cif_pd.dic#L2887) records the incident beam intensity for the instrument as a whole, suitable for
+normalisation of diffractograms to one another. This should not be confused with the values recorded during step scanning in [`_pd_meas.counts_monitor`](https://github.com/COMCIFS/cif_pd/blob/rc-2.5.0/cif_pd.dic#L5689), which is used to normalise individual points in a diffractogram to one another.
 
 ### Wavelength
 
-Wavelength calibration can now be described by specifying the the diffractogram (`_diffrn_radiation_wavelength.diffractogram.id`)
-and phase (`_diffrn_radiation_wavelength.phase_id`) used for wavelength calibration.
+Wavelength calibration can now be described by specifying the the diffractogram
+([`_diffrn_radiation_wavelength.diffractogram.id`](https://github.com/COMCIFS/cif_pd/blob/rc-2.5.0/cif_pd.dic#265))
+and phase ([`_diffrn_radiation_wavelength.phase_id`](https://github.com/COMCIFS/cif_pd/blob/rc-2.5.0/cif_pd.dic#L285)) used for wavelength calibration.
 
 ### Position
 
-Rather than create a category for every possible independent measurement coordinate, category `PD_CALIB_XCOORD` contains data names
+Rather than create a category for every possible independent measurement coordinate, category
+[`PD_CALIB_XCOORD`](https://github.com/COMCIFS/cif_pd/blob/rc-2.5.0/cif_pd.dic#L12826) contains data names
 for both nominal and actual values of 2θ, d-spacing, Q, time of flight, incident energy, and detected energy. Corrections to
 the relevant coordinate are specified by tabulating the relevant actual and nominal values. Where measurements are denominated as
 channels, the nominal channel can be linked to the relevant actual coordinate (typically time of flight).
@@ -41,7 +43,7 @@ detectors).
 
 ## Preferred Orientation
 
-Two approaches to describing preferred orientation may now be captured with CIF data names using data names from the self-explanatory categories `PD_PREF_ORIENT_MARCH_DOLLASE` and `PD_PREF_ORIENT_SPHERICAL_HARMONICS`. Category `PD_PREF_ORIENT` is available for
+Two approaches to describing preferred orientation may now be captured with CIF data names using data names from the self-explanatory categories [`PD_PREF_ORIENT_MARCH_DOLLASE`](https://github.com/COMCIFS/cif_pd/blob/rc-2.5.0/cif_pd.dic#L11112) and [`PD_PREF_ORIENT_SPHERICAL_HARMONICS`](https://github.com/COMCIFS/cif_pd/blob/rc-2.5.0/cif_pd.dic#L11440). Category [`PD_PREF_ORIENT`](https://github.com/COMCIFS/cif_pd/blob/rc-2.5.0/cif_pd.dic#L10913) is available for
 describing anything not covered by the more specific categories.
 
 ## Integration with imgCIF for 2D raw data
@@ -52,9 +54,9 @@ imgCIF scans (`_diffrn_scan.id`) and detector specifications (`_diffrn_detector.
 diffraction data to be explicitly referenced in experimental data sets reporting powder diffraction results.
 
 As part of this work, a distinction has been drawn between "channels" and "detectors". A channel, as used when
-tabulating data with `_pd_meas.channel`, refers to a separate intensity-measuring device whose identifier (typically a
+tabulating data with [`_pd_meas.channel`](https://github.com/COMCIFS/cif_pd/blob/rc-2.5.0/cif_pd.dic#L5582), refers to a separate intensity-measuring device whose identifier (typically a
 number) can be converted to a physical quantity (such as angle or wavelength) following measurement. A detector,
-identified with `_pd_instr_detector.id`, should be used for all other intensity-measuring devices, including those
+identified with [`_pd_instr_detector.id`](https://github.com/COMCIFS/cif_pd/blob/rc-2.5.0/cif_pd.dic#L8989), should be used for all other intensity-measuring devices, including those
 defined by core CIF in `DIFFRN_DETECTOR`.
 
 ## New multi-block approach
@@ -89,7 +91,7 @@ manner.
          5   1.544721   0.0871
 ```
 
-The latest version creates many such identifiers and data names pointing to those identifiers, covering phases, diffractograms, peaks,
+The latest version creates many such identifiers and data names referring to those identifiers, covering phases, diffractograms, peaks,
 calibrations, instruments, detectors, specimens, materials, and specimen preparation. Identifiers only need to be explicitly provided
 where more than one of the item identified is present in the dataset.
 
@@ -102,5 +104,5 @@ The `PD_MEAS_INFO_AUTHOR` and `PD_PROC_INFO_AUTHOR` categories have been depreca
 
 ## Other
 
-`_pd_instr_detector.circle_radius` has been added to specify the detector circle (also known as the "goniometer circle") for instruments
+[`_pd_instr_detector.circle_radius`](https://github.com/COMCIFS/cif_pd/blob/rc-2.5.0/cif_pd.dic#L7452) has been added to specify the detector circle (also known as the "goniometer circle") for instruments
 where this is well-defined.
