@@ -43,14 +43,14 @@ detectors).
 
 ## Preferred Orientation
 
-Two approaches to describing preferred orientation may now be captured with CIF data names using data names from the self-explanatory categories [`PD_PREF_ORIENT_MARCH_DOLLASE`](https://github.com/COMCIFS/cif_pd/blob/rc-2.5.0/cif_pd.dic#L11112) and [`PD_PREF_ORIENT_SPHERICAL_HARMONICS`](https://github.com/COMCIFS/cif_pd/blob/rc-2.5.0/cif_pd.dic#L11440). Category [`PD_PREF_ORIENT`](https://github.com/COMCIFS/cif_pd/blob/rc-2.5.0/cif_pd.dic#L10913) is available for
+Two approaches to describing preferred orientation may now be captured using data names from the self-explanatory categories [`PD_PREF_ORIENT_MARCH_DOLLASE`](https://github.com/COMCIFS/cif_pd/blob/rc-2.5.0/cif_pd.dic#L11112) and [`PD_PREF_ORIENT_SPHERICAL_HARMONICS`](https://github.com/COMCIFS/cif_pd/blob/rc-2.5.0/cif_pd.dic#L11440). Category [`PD_PREF_ORIENT`](https://github.com/COMCIFS/cif_pd/blob/rc-2.5.0/cif_pd.dic#L10913) is available for
 describing anything not covered by the more specific categories.
 
 ## Integration with imgCIF for 2D raw data
 
 The [imgCIF dictionary](https://github.com/COMCIFS/imgCIF/blob/master/cif_img.dic) describes how blobs of binary data are interpreted as data from 2D (or more) detectors
-oriented in a specified experimental geometry. Data names have been added to the powder dictionary linking to
-imgCIF scans (`_diffrn_scan.id`) and detector specifications (`_diffrn_detector.id`), allowing raw 2D powder
+oriented in a specified experimental geometry. Data names have been added to the powder dictionary that specify which imgCIF scan
+(`_diffrn_scan.id`) and detector (`_diffrn_detector.id`) a given diffractogram is derived from, allowing raw 2D powder
 diffraction data to be explicitly referenced in experimental data sets reporting powder diffraction results.
 
 As part of this work, a distinction has been drawn between "channels" and "detectors". A channel, as used when
