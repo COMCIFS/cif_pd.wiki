@@ -2,7 +2,9 @@
 
 This release of the CIF powder dictionary fully utilises new CIF standards in order to spread data over multiple data blocks. New
 categories and data names allow much more detail to be provided about calibration of intensity, wavelength, and position, as well
-as describing Quantitative Phase Analysis (QPA), experimental geometry, and preferred orientation.
+as describing Quantitative Phase Analysis (QPA), experimental geometry, and preferred orientation. A complete list of changes
+since version 2.4.1 (released in 2021)
+is available [here](https://github.com/COMCIFS/cif_pd/compare/738e4612428f206f998bf43eb552a7a37b3aac3e...rc-2.5.0).
 
 ## Quantitative Phase Analysis (QPA)
 
